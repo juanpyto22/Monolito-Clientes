@@ -1,0 +1,341 @@
+/* ==================================================
+   Paleta: Degradados de azules oscuros y azules llamativos
+   - Contraste alto y legibilidad
+   - Gradientes suaves para fondo, botones y encabezados
+   - Variantes para botones, tablas y formularios
+   ================================================== */
+
+:root {
+  /* Base azul oscuro */
+  --bg-900: #040b16; /* casi negro azulado */
+  --bg-800: #071029;
+  --bg-700: #0b1736;
+
+  /* Tonos de azul llamativo */
+  --blue-500: #0ea5ff; /* cian-azul brillante */
+  --blue-600: #0b78d1; /* azul medio */
+  --blue-700: #0353a4; /* azul intenso */
+  --blue-800: #022f54; /* azul profundo */
+
+  --text: #eaf6ff; /* texto principal */
+  --muted: #97b6d7; /* texto secundario */
+
+  --radius: 12px;
+  --gap: 1rem;
+  --fz-sm: 0.95rem;
+  --fz-base: 1rem;
+  --fz-lg: 1.125rem;
+  --transition: 220ms cubic-bezier(.2,.9,.2,1);
+}
+
+/* ---------------- Reset y base ---------------- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  font-size: var(--fz-base);
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-900) 0%, var(--bg-800) 50%, var(--bg-700) 100%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a { color: var(--blue-500); text-decoration: none; transition: color var(--transition); }
+a:hover, a:focus { color: var(--blue-600); }
+
+img { max-width: 100%; height: auto; display: block; }
+
+.container {
+  width: 100%; max-width: 1100px; margin: 0 auto; padding: calc(var(--gap) * 1.25);
+}
+
+main { flex: 1; padding-bottom: 3rem; }
+
+/* ---------------- Navbar (azul con transparencia) ---------------- */
+.navbar {
+  background: linear-gradient(90deg, rgba(2,12,30,0.6), rgba(3,20,40,0.6));
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.navbar .navbar-brand .logo { height: 3rem; }
+
+.nav-link { color: var(--muted) !important; font-weight:600; }
+.nav-link.active, .nav-link:hover, .nav-link:focus { color: var(--text) !important; background: rgba(14,165,255,0.06); border-radius: 8px; }
+
+/* ---------------- Animated Hamburger ---------------- */
+.navbar-toggler { width: 44px; height: 44px; display:flex; align-items:center; justify-content:center; }
+.hamburger { display:inline-block; width:28px; height:18px; position:relative; }
+.h-line { position:absolute; left:0; right:0; height:2px; background: var(--text); border-radius:2px; transition: transform 260ms var(--transition), opacity 200ms var(--transition); }
+.h-line:nth-child(1) { top: 0; }
+.h-line:nth-child(2) { top: 8px; }
+.h-line:nth-child(3) { bottom: 0; }
+
+/* Open state (when menu shown) */
+.navbar-toggler.open .h-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.navbar-toggler.open .h-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
+.navbar-toggler.open .h-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* ---------------- Mobile overlay behavior for collapse ---------------- */
+@media (max-width: 991px) {
+  .navbar-collapse {
+    position: fixed; left: 0; right: 0; top: 56px; bottom: 0; padding: 2rem; z-index: 1040;
+    background: linear-gradient(180deg, rgba(2,12,30,0.98), rgba(3,20,40,0.95));
+    transform: translateY(-6%); opacity: 0; visibility: hidden; transition: transform 420ms var(--transition), opacity 280ms var(--transition);
+  }
+  .navbar-collapse.show { transform: translateY(0); opacity: 1; visibility: visible; box-shadow: 0 30px 60px rgba(2,20,60,0.45); }
+
+  .navbar-nav { flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+  .nav-link { font-size: 1.05rem; padding: 0.5rem 0.75rem; }
+
+  /* Slight spacing to avoid covering the brand */
+  .navbar .container { padding-top: 0.5rem; }
+}
+
+
+/* ---------------- Hero / sección principal ---------------- */
+.bg-gradient-blue-green, .hero-blue {
+  background: linear-gradient(135deg, rgba(3,20,40,0.92), rgba(3,41,71,0.98));
+  color: var(--text);
+  padding: 2.25rem 0;
+  position: relative; overflow: visible;
+}
+
+/* Decorative hero clip + subtle motion */
+.hero-deco {
+  height: 54px; max-width: 720px; margin: 18px auto 0; border-radius: 14px; position: relative; overflow: hidden;
+  background: linear-gradient(90deg, rgba(6,40,80,0.25), rgba(14,125,220,0.08));
+}
+.hero-deco::before {
+  content: '';
+  position: absolute; inset: -40% -20%; background: radial-gradient(circle at 20% 30%, rgba(14,125,220,0.12), transparent 15%), radial-gradient(circle at 80% 70%, rgba(14,125,220,0.08), transparent 20%);
+  animation: decoFloat 10s linear infinite;
+}
+@keyframes decoFloat { 0% { transform: translateX(0); } 50% { transform: translateX(6%); } 100% { transform: translateX(0); } }
+
+/* Animated underline under hero title */
+.h-underline { display:inline-block; vertical-align:middle; width: 80px; height:6px; margin-left:10px; border-radius:6px; background: linear-gradient(90deg,var(--blue-500),var(--blue-600)); box-shadow:0 6px 18px rgba(14,125,220,0.18); transform-origin:left; animation: underlineGrow 1.6s ease both; }
+@keyframes underlineGrow { 0% { transform: scaleX(0); opacity:0 } 60% { transform: scaleX(1.03); opacity:1 } 100% { transform: scaleX(1); opacity:1 } }
+
+.fade-in-hero { animation: fadeIn .6s ease both; }
+
+/* Button glow and micro-interactions */
+.btn { position: relative; overflow: visible; }
+.btn::after { content: ''; position: absolute; inset: 0; border-radius: 10px; box-shadow: 0 8px 30px rgba(14,125,220,0); transition: box-shadow 260ms var(--transition), transform 260ms var(--transition); pointer-events: none; }
+.btn:hover::after { box-shadow: 0 16px 60px rgba(14,125,220,0.12); transform: translateY(-2px); }
+
+/* Table hover and accent */
+.table tbody tr:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(14,125,220,0.06); border-left: 4px solid var(--blue-500); background: linear-gradient(90deg, rgba(3,20,40,0.02), rgba(14,125,220,0.02)); }
+.table tbody tr { transition: transform 260ms var(--transition), box-shadow 260ms var(--transition), background 220ms var(--transition); }
+
+/* Card header subtle wave decoration */
+.card-header { position: relative; overflow: visible; }
+.card-header::after { content: ''; position: absolute; right: 14px; bottom: -8px; width: 180px; height: 30px; background: linear-gradient(90deg, rgba(14,125,220,0.06), rgba(14,125,220,0.02)); border-radius: 20px; filter: blur(8px); }
+
+/* FAB hover */
+.fab:hover { transform: translateY(-6px) scale(1.03); box-shadow: 0 20px 50px rgba(14,125,220,0.28); }
+
+
+/* ---------------- Card (panel principal) ---------------- */
+.card {
+  background: linear-gradient(180deg, rgba(4,10,23,0.65), rgba(3,14,30,0.6));
+  border: 1px solid rgba(14,85,160,0.08);
+  padding: 1rem; border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(2,8,20,0.6);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Sombra destacada y glow azul claro para listados */
+.card.shadow {
+  box-shadow:
+    10px 20px 40px rgba(14,125,220,0.18),   /* sombra principal suave */
+    10px 10px 40px rgba(14,125,220,0.10),      /* halo exterior difuminado */
+    0 6px 18px rgba(14,125,220,0.08) inset; /* ligero inset para profundidad */
+  border: 1px solid rgba(14,125,220,0.08);
+}
+
+.card.shadow:hover {
+  transform: translateY(-6px);
+  box-shadow:
+    0 30px 60px rgba(14,125,220,0.28),   /* más profundo al hover */
+    0 0 60px rgba(14,125,220,0.20),      /* halo exterior más visible */
+    0 12px 30px rgba(14,125,220,0.12) inset;
+}
+
+
+.card-header { background: linear-gradient(90deg, rgba(8,30,63,0.6), rgba(2,18,45,0.7)); border-bottom: 1px solid rgba(14,85,160,0.06); }
+.card-header h2 { color: var(--text); }
+
+/* ---------------- Botones con degradados azules ---------------- */
+.btn {
+  display: inline-flex; gap: .5rem; align-items:center; justify-content:center;
+  padding: 0.55rem 0.9rem; border-radius: 10px; border: none; cursor: pointer;
+  font-weight: 700; color: #022233; background: linear-gradient(90deg, var(--blue-500), var(--blue-600)); transition: transform var(--transition), box-shadow var(--transition);
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(14,125,220,0.16); }
+.btn:active { transform: translateY(-1px); }
+
+.btn.btn-primary { color: #022233; background: linear-gradient(90deg,var(--blue-500),var(--blue-600)); }
+.btn.btn-warning { background: linear-gradient(90deg,#ffd166,#ffb703); color: #022233; }
+.btn.btn-danger { background: linear-gradient(90deg,#ff5c5c,#e53935); color: #fff; }
+
+/* ---------------- Formularios ---------------- */
+.form-row { display:flex; gap:0.75rem; flex-wrap:wrap; }
+.input, textarea, select {
+  width: 100%; padding: 0.6rem 0.8rem; border-radius: 8px; background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04); color: var(--text); transition: box-shadow var(--transition), border-color var(--transition);
+}
+.input:focus, textarea:focus, select:focus { border-color: var(--blue-600); box-shadow: 0 8px 20px rgba(14,125,220,0.08); outline: none; }
+label { display:block; margin-bottom: 0.35rem; color: var(--muted); font-weight:600; }
+
+/* ---------------- Tabla de clientes (azul y legible) ---------------- */
+.table { color: var(--text); background: transparent; }
+.table thead th {
+  background: linear-gradient(90deg, rgba(3,41,71,0.6), rgba(3,20,40,0.6));
+  color: var(--text) !important; border-bottom: 1px solid rgba(14,85,160,0.06);
+}
+.table tbody tr { border-bottom: 1px solid rgba(255,255,255,0.03); }
+.table tbody tr:hover { background: linear-gradient(90deg, rgba(6,30,60,0.25), rgba(10,50,90,0.25)); }
+.table td, .table th { vertical-align: middle; }
+
+.table .bi { color: var(--blue-500); }
+
+/* ---------------- Footer ---------------- */
+footer { background: linear-gradient(90deg, rgba(2,12,30,0.8), rgba(3,18,40,0.85)); padding: 1.1rem 0; }
+footer .bi { color: var(--muted); transition: color var(--transition); }
+footer .bi:hover { color: var(--blue-500); }
+footer small { color: var(--muted); }
+
+/* ---------------- Accesibilidad ---------------- */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid rgba(14,125,220,0.18); outline-offset: 3px; border-radius: 8px; }
+
+/* ---------------- Forzar texto en blanco para máxima legibilidad ---------------- */
+/* Aplica color blanco a la mayoría de elementos de texto visibles */
+h1,h2,h3,h4,h5,h6,
+p,td,th,small,span,label,a,li,button,
+.nav-link, .dropdown-item, .card-title, .card-sub, .lead, .badge,
+.table, .table td, .table th, .table thead th {
+  color: var(--text) !important;
+}
+
+/* Asegurar que los links mantengan color visible (blanco) y hover suave */
+a { color: var(--text) !important; }
+a:hover, a:focus { color: var(--blue-500) !important; }
+
+/* Inputs, textarea, selects y placeholders visibles */
+.input, textarea, select, .form-control {
+  color: var(--text) !important;
+  background: rgba(255,255,255,0.02) !important;
+}
+
+::placeholder, ::-webkit-input-placeholder { color: rgba(234,246,255,0.75) !important; opacity:1 !important; }
+::-moz-placeholder { color: rgba(234,246,255,0.75) !important; opacity:1 !important; }
+
+/* Botones: texto en blanco por consistencia */
+.btn, .btn-primary, .btn-warning, .btn-danger {
+  color: #ffffff !important;
+}
+
+/* Overwrite text-muted al blanco suave */
+.text-muted { color: rgba(234,246,255,0.82) !important; opacity:1 !important; }
+
+/* Icons: asegurar suficiente contraste */
+.bi { color: var(--blue-500) !important; }
+
+/* Asegurar legibilidad en filas atenuadas */
+.table td, .table th { color: var(--text) !important; }
+
+/* ---------------- Bootstrap overrides ---------------- */
+.bg-dark { background: linear-gradient(90deg, rgba(4,10,23,0.9), rgba(3,18,40,0.9)) !important; color: var(--text) !important; }
+.btn-close-white { filter: invert(1) brightness(1.8); }
+
+/* ---------------- Utilidades ---------------- */
+.fade-in { animation: fadeIn .35s ease both; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
+
+/* ---------------- Skip link ---------------- */
+.skip-link {
+  position: absolute; left: 8px; top: 8px; background: rgba(0,0,0,0.6); color: var(--text); padding: 8px 10px; border-radius: 6px; z-index: 999; transform: translateY(-120%); transition: transform 220ms var(--transition);
+}
+.skip-link:focus { transform: translateY(0); outline: none; }
+
+/* ---------------- Search input & counters ---------------- */
+.search-input { background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); color: var(--text); }
+.search-input::placeholder { color: rgba(234,246,255,0.6); }
+#visibleCount, #totalCount { font-weight:700; padding:4px 8px; border-radius:999px; }
+#visibleCount { background: linear-gradient(90deg, rgba(14,125,220,0.16), rgba(14,125,220,0.08)); color: var(--text); }
+
+/* ---------------- FAB ---------------- */
+.fab { position: fixed; right: 18px; bottom: 22px; width: 54px; height: 54px; border-radius: 50%; display:inline-flex; align-items:center; justify-content:center; text-decoration:none; z-index: 9999; color:#fff; background: linear-gradient(90deg,var(--blue-600),var(--blue-500)); box-shadow: 0 12px 30px rgba(14,125,220,0.28); border: 2px solid rgba(255,255,255,0.06); }
+.fab:active { transform: translateY(1px); }
+.fab i { font-size: 1.25rem; }
+
+/* ---------------- Toasts ---------------- */
+.toast-wrap { position: fixed; right: 18px; bottom: 90px; z-index: 99999; display:flex; flex-direction:column; gap:0.5rem; }
+.toast { min-width: 220px; padding: 0.65rem 0.85rem; border-radius: 8px; color: #012239; background: linear-gradient(90deg,var(--blue-500),var(--blue-600)); box-shadow: 0 10px 30px rgba(2,20,60,0.4); transform: translateY(10px); opacity: 0; transition: transform 240ms var(--transition), opacity 260ms var(--transition); }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.danger { background: rgba(229,57,53,0.95); color: #fff; }
+
+/* Count bounce animation when updated */
+.count-bounce { animation: countBounce 420ms cubic-bezier(.2,.9,.2,1); }
+@keyframes countBounce { 0% { transform: scale(1); } 30% { transform: scale(1.18); } 70% { transform: scale(.96); } 100% { transform: scale(1); } }
+
+/* ---------------- Reveal / Mask (mostrar/ocultar listado) ---------------- */
+.reveal {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 600ms var(--transition), opacity 350ms var(--transition);
+  position: relative;
+}
+.reveal .card { position: relative; z-index: 2; }
+.reveal .reveal-mask {
+  position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(90deg, rgba(2,12,30,0.95), rgba(6,80,160,0.12) 30%, rgba(6,130,230,0.06) 60%, transparent 100%);
+  transform: translateX(0); transition: transform 700ms var(--transition), opacity 350ms var(--transition);
+  pointer-events: none;
+}
+.reveal.expanded { max-height: 2000px; opacity: 1; }
+.reveal.expanded .reveal-mask { transform: translateX(120%); opacity: 0; }
+.reveal.collapsed .reveal-mask { transform: translateX(0); opacity: 1; }
+.reveal.expanded .card { box-shadow: 0 30px 60px rgba(14,125,220,0.12); }
+
+/* ---------------- Fin Reveal ---------------- */
+
+.mt-1 { margin-top: .5rem; }
+.mb-1 { margin-bottom: .5rem; }
+.p-1 { padding: .5rem; }
+.center { display:flex; align-items:center; justify-content:center; }
+
+/* ---------------- Responsive tweaks ---------------- */
+@media (min-width: 640px) { .container { padding: calc(var(--gap) * 1.5); } .form-row { gap: 1rem; } }
+@media (min-width: 880px) { .grid-2 { display:grid; grid-template-columns: 1fr 320px; gap:1rem; align-items:start; } }
+
+/* Modal: asegurar legibilidad en cuerpo de modal sobre fondo claro */
+.modal .modal-body, .modal .modal-footer {
+  color: #07212b !important; /* texto oscuro para legibilidad */
+}
+
+/* Reglas específicas para el modal de eliminación (máxima prioridad) */
+#modalEliminar .modal-body,
+#modalEliminar .modal-body p,
+#modalEliminar .modal-body p small,
+#modalEliminar .modal-body p.text-muted,
+#modalEliminar .modal-body .bi,
+#modalEliminar .modal-body * {
+  color: #07212b !important; /* texto oscuro y legible */
+}
+
+#modalEliminar .modal-body p.text-muted { color: rgba(0,0,0,0.55) !important; }
+#modalEliminar .modal-body .bi { color: #07212b !important; }
+#modalEliminar a { color: #07212b !important; }
+#modalEliminar .modal-footer .btn { color: #fff !important; }
+
+/* Preservar el estilo del header (rojo) */
+.modal .modal-header { color: #fff; }
+
+/* fin del archivo */
